@@ -1,0 +1,9 @@
+@import "@workspace/ui/globals.css";
+
+@source "./**/*.{ts,tsx}";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}

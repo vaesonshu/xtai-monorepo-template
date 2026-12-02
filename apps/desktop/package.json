@@ -1,0 +1,58 @@
+{
+  "name": "desktop",
+  "productName": "xtai-desktop",
+  "version": "0.0.1",
+  "private": true,
+  "description": "XTAI desktop app",
+  "keywords": [],
+  "license": "MIT",
+  "author": {
+    "name": "vaesonshu",
+    "email": "g857669126@163.com"
+  },
+  "main": ".vite/build/main.cjs",
+  "scripts": {
+    "dev": "node scripts/forge.mjs start",
+    "start": "node scripts/forge.mjs start",
+    "package": "node scripts/forge.mjs package",
+    "make": "node scripts/forge.mjs make",
+    "release": "node scripts/forge.mjs publish",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx,mts}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workspace/ui": "workspace:*",
+    "electron-squirrel-startup": "^1.0.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-deb": "^8.0.1",
+    "@electron-forge/maker-rpm": "^8.0.1",
+    "@electron-forge/maker-squirrel": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@electron-forge/plugin-fuses": "^8.0.1",
+    "@electron-forge/plugin-vite": "^8.0.1",
+    "@electron-forge/shared-types": "^8.0.1",
+    "@electron/fuses": "^2.0.0",
+    "@tailwindcss/vite": "^4",
+    "@types/electron-squirrel-startup": "^1.0.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "electron": "latest",
+    "eslint": "^10",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^8.0.0"
+  },
+  "peerDependencies": {
+    "electron-winstaller": "^5.4.0"
+  }
+}
