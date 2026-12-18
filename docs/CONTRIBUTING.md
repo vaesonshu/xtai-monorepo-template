@@ -59,6 +59,17 @@ fix(ui): correct dialog focus trap on nested sheets
 - 项目专有名词已加入 `words`；新增库名/产品名时请同步更新词典
 - CI 与本地均可运行 `pnpm spellcheck`
 
+## 主题与设计 token
+
+Web（`packages/ui`）与 React Native（`apps/app` / NativeWind）共用 **`packages/ui/src/styles/theme-tokens.css`**。
+
+- **改主题时只编辑该文件**（色板、`--radius`、`:root` / `.dark` 等），Web 与 App 会一起生效。
+- Web：`packages/ui/src/styles/globals.css` 已 `@import "./theme-tokens.css"`。
+- App：`apps/app/src/styles/globals.css` 引用同一份文件；语义类名在 `apps/app/tailwind.config.js` 中映射（与 Web 的 `bg-background`、`text-muted-foreground` 等命名一致）。
+- 另可通过包导出使用：`@workspace/ui/theme-tokens.css`。
+
+App 改 token 后若样式未更新，可清 Metro 缓存：`pnpm --filter LearnReactNative start -- --reset-cache`。
+
 ## 在 monorepo 中改 shadcn 组件
 
 在 `apps/web` 下添加组件（输出到 `packages/ui`）：
@@ -72,3 +83,22 @@ pnpm dlx shadcn@latest add button -c apps/web
 ```tsx
 import { Button } from "@workspace/ui/components/button"
 ```
+
+## React Native 组件（react-native-reusables）
+
+共享包：**`packages/ui-native`**（`@workspace/ui-native`），基于 NativeWind，主题仍来自 `theme-tokens.css`。
+
+在仓库根目录添加组件（输出到 `packages/ui-native/src/components/ui`）：
+
+```bash
+pnpm dlx @react-native-reusables/cli@latest add button -c apps/app -y
+```
+
+引用方式：
+
+```tsx
+import { Button } from "@workspace/ui-native/components/ui/button"
+import { PortalHost } from "@workspace/ui-native/portal"
+```
+
+根布局需保留 `<PortalHost />`。Tailwind 共享配置见 `packages/ui-native/tailwind.config.js`（由 `apps/app/tailwind.config.js` 复用）。
