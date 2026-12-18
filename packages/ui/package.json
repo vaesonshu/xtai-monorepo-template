@@ -38,6 +38,7 @@
     "typescript": "^5"
   },
   "exports": {
+    "./theme-tokens.css": "./src/styles/theme-tokens.css",
     "./globals.css": "./src/styles/globals.css",
     "./postcss.config": "./postcss.config.mjs",
     "./lib/*": "./src/lib/*.ts",
